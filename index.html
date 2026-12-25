@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>朝のお知らせ（見本）</title>
+<meta name="description" content="天気、今日の仮スケジュール、やりたいことを1ページで見る朝のお知らせアプリの見本です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1620);--ink:light-dark(#14202b,#eef3f7);--sub:light-dark(#4b5a68,#a9b6c2);--sky:light-dark(#2f7fd1,#1d4f82);--link:light-dark(#1f66ad,#8cc2f5);--pale:light-dark(#eaf3fc,#16232f);--acc:light-dark(#e8590c,#ff8a4c);--line:light-dark(#d5e2ee,#24354a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sky);color:#fff;padding:20px 16px 24px}
+main,header>div{max-width:640px;margin:0 auto}
+h1{font-size:15px;font-weight:500;margin:0;opacity:.9}
+#wx{font-size:34px;font-weight:800;line-height:1.1;margin:6px 0 4px}
+#temp{font-size:20px;margin:0}
+#rain{margin:8px 0 0;font-size:16px}
+.umb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.umb div{background:rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+.umb b{display:block;font-size:13px;font-weight:500;opacity:.9}
+.umb span{font-size:18px;font-weight:800}
+main{padding:8px 16px 40px}
+h2{font-size:20px;margin:24px 0 8px}
+ul{list-style:none;padding:0;margin:0}
+#ev li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+#ev time{font-weight:800;color:var(--sky);flex:none;width:4.2em}
+#todo li{border-bottom:1px solid var(--line)}
+#todo label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer;min-height:44px}
+#todo input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.nm{font-weight:800}
+.goal{display:block;color:var(--acc);font-weight:800}
+.hint{display:block;color:var(--sub);font-size:14px}
+#todo input:checked~div .nm{text-decoration:line-through;color:var(--sub)}
+#note{background:var(--pale);border-radius:12px;padding:12px 14px;margin-top:20px}
+#done{font-weight:800;color:var(--acc)}
+#todo li{display:flex;align-items:flex-start;gap:8px}
+#todo label{flex:1}
+.del{flex:none;margin-top:10px;font:inherit;font-size:13px;color:var(--sub);background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+.btns{display:flex;flex-direction:column;gap:6px;flex:none}
+.btns .del{margin-top:0}.btns .del:first-child{margin-top:10px}
+.mv{color:var(--sky);border-color:var(--sky)}
+#add{display:grid;gap:8px;margin-top:16px;padding:14px;border:1px dashed var(--line);border-radius:12px}
+#add input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+#add button{font:inherit;font-weight:800;padding:10px;min-height:44px;border:0;border-radius:10px;background:var(--acc);color:#fff;cursor:pointer}
+#add button:disabled{opacity:.5}
+#addMsg{font-size:14px;color:var(--sub)}
+#plan li,#plan label{display:flex;gap:10px;align-items:flex-start}
+#plan li{padding:10px 0;border-bottom:1px solid var(--line)}
+#plan .td{padding:0 10px}
+#plan label{flex:1;padding:10px 0;min-height:44px;cursor:pointer}
+#plan time{font-weight:800;color:var(--link);flex:none;width:112px;font-variant-numeric:tabular-nums}
+#plan input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--acc)}
+#plan .td span{font-weight:800}
+#plan input:checked~span{text-decoration:line-through;color:var(--sub)}
+#plan .free,#plan .free time{color:var(--sub);font-weight:500;font-size:14px}
+#plan{--done:color-mix(in srgb,var(--acc) 24%,transparent)}
+#plan li{margin:0 -10px;padding-left:10px;padding-right:10px;background:linear-gradient(var(--done),var(--done)) no-repeat 0 0/100% var(--p,0%)}
+.meet{background:var(--bg);display:flex;align-items:center;width:fit-content;min-height:44px;margin-top:6px;padding:0 14px;border:1px solid var(--link);border-radius:10px;color:var(--link);font-weight:800;text-decoration:none}
+.del.sure{color:#fff;background:#b3261e;border-color:#b3261e;font-weight:800}
+#later{margin:12px 0 0;color:var(--sub)}
+.demo{background:var(--pale);border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:14px}
+.foot{color:var(--sub);font-size:13px;margin-top:24px}
+</style>
+</head>
+<body>
+<header><div>
+<h1 id="date">東京の朝</h1>
+<p id="wx">読み込み中…</p>
+<p id="temp"></p>
+<p id="rain"></p>
+<div class="umb"><div><b>行き（7〜9時）</b><span id="go">—</span></div><div><b>帰り（14〜16時）</b><span id="back">—</span></div></div>
+</div></header>
+<script>
+/* 公開用の見本データ。予定も天気も架空です。
+   追加やチェックは、見ている人の端末（localStorage）にだけ保存します。 */
+{
+const now=new Date(Date.now()+9*3600e3),day=now.toISOString().slice(0,10);
+const label=`${now.getUTCMonth()+1}月${now.getUTCDate()}日（${'日月火水木金土'[now.getUTCDay()]}）`;
+const seed={
+  'brief/today':{date:day,dateLabel:label,updated:'見本データ',
+    weather:{label:'くもり のち雪',max:3,min:-2,rain:'8〜16時：降水確率 最大80%（雪）',go:'傘なしでOK',back:'傘いる☂️'},
+    events:[{time:'9:30',title:'朝の読書会'},{time:'10:00',title:'オンライン講座'}],
+    items:[
+      {name:'室内ジョギング 50回×3セット',goal:'軽やかな体を手に入れるための一歩を進めたね！',hint:'8時30分から、一日のはじまりに体を温めて'},
+      {name:'読書 15分',goal:'知らない世界に触れて、自分の引き出しがひとつ増えるね！',hint:'13時から、お昼のあとにひと息つきながら'},
+      {name:'ノートタイム 30分（自分と向き合う時間）',goal:'自分の本当の気持ちに気づいて、迷わず進める自分に近づくね！',hint:'19時30分から、落ち着いた夜の時間に'},
+      {name:'自然ふれあいタイム 5〜10分',goal:'心がほどけて、自分らしさを取り戻せるね！',hint:'12時15分から、雪が降る前に空を眺めて'}],
+    plan:[
+      {start:'8:30',end:'9:00',kind:'todo',ref:'0',title:'室内ジョギング'},
+      {start:'9:30',end:'10:00',kind:'event',title:'朝の読書会'},
+      {start:'10:00',end:'12:00',kind:'event',title:'オンライン講座',url:'https://zoom.us/join'},
+      {start:'12:15',end:'12:30',kind:'todo',ref:'3',title:'自然ふれあいタイム'},
+      {start:'13:00',end:'13:15',kind:'todo',ref:'1',title:'読書 15分'},
+      {start:'17:00',end:'19:00',kind:'fixed',title:'夕食の支度と夕食'},
+      {start:'19:30',end:'20:00',kind:'todo',ref:'2',title:'ノートタイム 30分'}],
+    note:'昼すぎから雪の予報です。帰りは傘を忘れずに。今日もひとつずつ進もう。'},
+  ['extra/'+day]:{date:day,items:[{id:'sample',name:'郵便局に行く',goal:'気になっていた用事がひとつ片づくね！',start:'13:30',end:'14:00'}]}
+};
+const mem={},subs={},P='asa-demo:';
+const read=p=>{
+  if(p==='brief/today')return seed[p];
+  if(p in mem)return mem[p];
+  try{const v=localStorage.getItem(P+p);if(v)return JSON.parse(v)}catch{}
+  return seed[p];
+};
+const snap=p=>{const v=read(p);return{exists:!!v,data:()=>v,metadata:{fromCache:false}}};
+const db={doc:p=>({
+  get:async()=>snap(p),
+  set:async v=>{mem[p]=JSON.parse(JSON.stringify(v));try{localStorage.setItem(P+p,JSON.stringify(v))}catch{}(subs[p]||[]).forEach(f=>f(snap(p)))},
+  onSnapshot:f=>{(subs[p]=subs[p]||[]).push(f);setTimeout(()=>f(snap(p)),0);return()=>{subs[p]=subs[p].filter(x=>x!==f)}}
+})};
+window.claude={use:async n=>n==='db'?db:null};
+}
+</script>
+<main>
+<p class="demo">これは見本です。予定も天気も架空のものです。追加やチェックは、お使いの端末にだけ保存されます。</p>
+<section id="planBox" hidden>
+<h2>今日の仮スケジュール</h2>
+<ul id="plan"></ul>
+<p id="later" hidden></p>
+</section>
+<section id="evBox">
+<h2>今日の予定</h2>
+<ul id="ev"><li>—</li></ul>
+</section>
+<h2>今日やりたいこと <span id="done"></span></h2>
+<ul id="todo"></ul>
+<form id="add">
+<b>＋ 今日だけのやりたいことを追加</b>
+<input id="addName" maxlength="40" placeholder="やりたいこと（例：郵便局に行く）" autocomplete="off">
+<input id="addGoal" maxlength="60" placeholder="やったら何が叶う？（空欄でもOK）" autocomplete="off">
+<button type="submit">追加する</button>
+<span id="addMsg" role="status"></span>
+</form>
+<p id="note" hidden></p>
+<p class="foot" id="upd">毎朝6時に、その日の内容に更新されます。</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let key='',db=null,unsub=null,unsubX=null,remote=null,itemsSig='',base=[],extras=[],extrasReady=false,allday=[];
+const loadLocal=()=>{try{return JSON.parse(localStorage.getItem('checks')||'{}')}catch{return{}}};
+const boxes=()=>[...document.querySelectorAll('#todo input')];
+const count=()=>{const b=boxes();$('done').textContent=b.length?`${b.filter(x=>x.checked).length}/${b.length}`:''};
+const apply=()=>{const d=remote?.done||{};boxes().forEach(b=>{b.checked=!!d[b.dataset.i]});count();syncPlan()};
+const saveChecks=()=>{if(!db||!key)return;const done={};boxes().forEach(b=>{done[b.dataset.i]=b.checked});db.doc('checks/'+key).set({date:key,done,updated:new Date().toISOString()}).catch(()=>{$('done').textContent+='（保存できませんでした）'})};
+function watch(k){
+  if(unsub)unsub();remote=null;
+  unsub=db.doc('checks/'+k).onSnapshot(s=>{
+    if(s.exists){remote=s.data();apply();return}
+    if(s.metadata?.fromCache)return;
+    const l=loadLocal()[k];
+    if(l&&Object.values(l).some(Boolean)){remote={done:{...l}};apply();saveChecks()}else{remote=null;apply()}
+  },()=>{});
+  if(unsubX)unsubX();extras=[];extrasReady=false;drawTodo();
+  unsubX=db.doc('extra/'+k).onSnapshot(s=>{
+    if(s.metadata?.fromCache&&!s.exists)return;
+    extras=s.exists?(s.data().items||[]):[];extrasReady=true;drawTodo();
+  },()=>{});
+}
+const row=(t,id,extra)=>`<li><label><input type="checkbox" data-i="${esc(id)}"><div><span class="nm">${extra?'⭐ ':''}${esc(t.name)}</span>${t.goal?`<span class="goal">→ ${esc(t.goal)}</span>`:''}${t.carried?'<span class="hint">⏩ 前の日から引き継ぎ</span>':''}${t.hint?`<span class="hint">${esc(t.hint)}</span>`:''}</div></label>${extra?`<span class="btns"><button type="button" class="del mv" data-mv="${esc(t.id)}">明日へ</button><button type="button" class="del" data-del="${esc(t.id)}">消す</button></span>`:''}</li>`;
+const nextDay=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+1)).toISOString().slice(0,10)};
+function drawTodo(){
+  const sig=JSON.stringify([key,base,extras,plan,allday]);
+  if(sig===itemsSig)return;itemsSig=sig;
+  $('todo').innerHTML=base.map((t,i)=>row(t,String(i),false)).join('')+extras.map(t=>row(t,'x_'+t.id,true)).join('');
+  drawPlan();
+  apply();
+}
+/* 仮スケジュール */
+let plan=[],planOn=false,laterList=[];
+const DAY0=8*60,DAY1=21*60,DEF=30;
+const toMin=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s||'');return m?+m[1]*60+ +m[2]:null};
+const toStr=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
+const jst=()=>{const d=new Date(Date.now()+9*3600e3);return{day:d.toISOString().slice(0,10),min:d.getUTCHours()*60+d.getUTCMinutes()}};
+const isRef=b=>b.ref!=null&&b.ref!=='';
+/* 会議のリンクだけ通す（https の Zoom / Google Meet / Teams） */
+function meet(u){
+  try{
+    const x=new URL(u),h=x.hostname;if(x.protocol!=='https:')return'';
+    const n=/(^|\.)zoom\.us$/.test(h)?'Zoom':h==='meet.google.com'?'Google Meet':/^teams\.(microsoft|live)\.com$/.test(h)?'Teams':'';
+    return n?`<a class="meet" href="${esc(x.href)}" target="_blank" rel="noopener noreferrer">🎥 ${n}を開く</a>`:'';
+  }catch{return''}
+}
+function blocks(list){
+  const has=new Map([...base.map((t,i)=>[String(i),t]),...list.map(t=>['x_'+t.id,t])]);
+  const out=[],used=new Set();
+  for(const b of plan){
+    const s=toMin(b.start),e=toMin(b.end);if(s==null||e==null||e<=s)continue;
+    if(b.kind==='todo'){if(!isRef(b)||!has.has(String(b.ref))||used.has(String(b.ref)))continue;used.add(String(b.ref))}
+    out.push({s,e,kind:b.kind,title:b.title,url:b.url,ref:b.kind==='todo'?String(b.ref):null});
+  }
+  for(const t of list){const id='x_'+t.id,s=toMin(t.start),e=toMin(t.end);if(used.has(id)||s==null||e==null||e<=s)continue;used.add(id);out.push({s,e,kind:'todo',title:t.name,ref:id})}
+  out.sort((a,b)=>a.s-b.s||a.e-b.e);
+  return{out,later:[...has].filter(([id])=>!used.has(id)).map(([id,t])=>({id,name:t.name}))};
+}
+/* 名前に「13時から」「13:30」のような時刻があればその時刻に、なければ空いている所に入れる */
+function slot(name,list){
+  if(!planOn)return{};
+  const h=name.normalize('NFKC');
+  const m=/(\d{1,2})(?::(\d{2})|時(?:(半)|(\d{1,2})分)?)(?!間|まで|\d)/.exec(h);
+  if(m){const s=+m[1]*60+(m[3]?30:+(m[2]||m[4]||0));if(+m[1]<24&&s%60<60&&s+DEF<=1439)return{start:toStr(s),end:toStr(s+DEF)}}
+  const n=jst();let at=DAY0;if(n.day===key)at=Math.max(at,Math.ceil(n.min/15)*15);
+  for(const b of blocks(list).out){if(b.s-at>=DEF)break;at=Math.max(at,b.e)}
+  return at+DEF<=DAY1?{start:toStr(at),end:toStr(at+DEF)}:{};
+}
+function drawPlan(){
+  $('planBox').hidden=!planOn;$('evBox').hidden=planOn;if(!planOn)return;
+  const{out,later}=blocks(extras),icon={event:'📅',fixed:'🍚',todo:'✅'};
+  const free=(s,e)=>e-s>=15?`<li class="free" data-s="${s}" data-e="${e}"><time>${toStr(s)}〜${toStr(e)}</time><span>空き</span></li>`:'';
+  let at=DAY0,h=allday.map(e=>`<li><time>終日</time><span>📅 ${esc(e.title)}</span></li>`).join('');
+  for(const b of out){
+    if(b.s>at)h+=free(at,Math.min(b.s,DAY1));
+    const t=`<time>${toStr(b.s)}〜${toStr(b.e)}</time>`;
+    h+=b.kind==='todo'?`<li class="td" data-s="${b.s}" data-e="${b.e}"><label>${t}<input type="checkbox" data-p="${esc(b.ref)}"><span>${esc(b.title)}</span></label></li>`:`<li data-s="${b.s}" data-e="${b.e}">${t}<span>${icon[b.kind]||'📅'} ${esc(b.title)}${b.kind==='event'?meet(b.url):''}</span></li>`;
+    at=Math.max(at,b.e);
+  }
+  h+=free(at,DAY1);
+  $('plan').innerHTML=h;
+  laterList=later;
+  syncPlan();paintNow();
+}
+/* 過ぎた時間に色を付ける。途中の行は進んだ分だけ */
+function paintNow(){
+  const n=jst(),now=n.day===key?n.min:n.day>key?1440:-1;
+  document.querySelectorAll('#plan li[data-s]').forEach(l=>{
+    const s=+l.dataset.s,e=+l.dataset.e;
+    l.style.setProperty('--p',Math.round(Math.min(1,Math.max(0,(now-s)/(e-s)))*100)+'%');
+  });
+}
+setInterval(paintNow,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)paintNow()});
+function syncPlan(){
+  const on=new Map(boxes().map(b=>[b.dataset.i,b.checked]));
+  document.querySelectorAll('#plan input').forEach(p=>{p.checked=!!on.get(p.dataset.p)});
+  const rest=laterList.filter(x=>!on.get(x.id));
+  $('later').hidden=!rest.length;$('later').textContent=rest.length?'⏳ 時間があれば：'+rest.map(x=>x.name).join('、'):'';
+}
+$('plan').addEventListener('change',e=>{
+  const b=boxes().find(x=>x.dataset.i===e.target.dataset.p);if(!b)return;
+  b.checked=e.target.checked;count();saveChecks();
+});
+async function saveExtras(list){
+  const r=db.doc('extra/'+key);
+  await r.set({date:key,items:list,updated:new Date().toISOString()});
+}
+$('add').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('addName').value.trim(),goal=$('addGoal').value.trim();
+  if(!name){$('addMsg').textContent='やりたいことを入れてください';$('addName').focus();return}
+  if(!db||!key||!extrasReady){$('addMsg').textContent='読み込み中です。少し待ってからもう一度押してください';return}
+  const btn=e.target.querySelector('button');btn.disabled=true;$('addMsg').textContent='追加しています…';
+  try{
+    const t=slot(name,extras);
+    await saveExtras([...extras,{id:Date.now().toString(36),name,goal,...t}]);
+    $('addName').value='';$('addGoal').value='';$('addMsg').textContent=t.start?`追加しました ✨ ${t.start}〜${t.end} に仮で入れました`:'追加しました ✨';
+  }catch{$('addMsg').textContent='追加できませんでした。もう一度押してください'}
+  btn.disabled=false;
+});
+$('todo').addEventListener('click',async e=>{
+  const mv=e.target.dataset?.mv;
+  if(mv!=null&&extrasReady){
+    const t=extras.find(x=>x.id===mv);if(!t)return;
+    const btn=e.target;btn.disabled=true;btn.textContent='移動中…';
+    try{
+      const tk=nextDay(key),r=db.doc('extra/'+tk),s=await r.get();
+      const list=s.exists?[...(s.data().items||[])]:[];
+      list.push({id:Date.now().toString(36),name:t.name,goal:t.goal||'',carried:true});
+      await r.set({date:tk,items:list,updated:new Date().toISOString()});
+      await saveExtras(extras.filter(x=>x.id!==mv));
+      $('addMsg').textContent=`「${t.name}」を明日のリストに移しました ⏩`;
+    }catch{btn.disabled=false;btn.textContent='明日へ';$('addMsg').textContent='移せませんでした。もう一度押してください'}
+    return;
+  }
+  const id=e.target.dataset?.del;if(id==null||!extrasReady)return;
+  const t=extras.find(x=>x.id===id),btn=e.target;if(!t)return;
+  if(!btn.classList.contains('sure')){
+    btn.classList.add('sure');btn.textContent='本当に消す？';
+    setTimeout(()=>{btn.classList.remove('sure');btn.textContent='消す'},5000);return;
+  }
+  try{await saveExtras(extras.filter(x=>x.id!==id));$('addMsg').textContent=`「${t.name}」を消しました`}catch{$('addMsg').textContent='消せませんでした。もう一度押してください'}
+});
+function render(d){
+  const w=d.weather||{};
+  $('date').textContent=(d.dateLabel||'')+' 東京';
+  $('wx').textContent=w.label||'天気を取得できませんでした';
+  $('temp').textContent=w.max!=null?`最高 ${w.max}℃ ／ 最低 ${w.min}℃`:'';
+  $('rain').textContent=w.rain||'';
+  $('go').textContent=w.go||'—';$('back').textContent=w.back||'—';
+  const ev=d.events||[];
+  $('ev').innerHTML=ev.length?ev.map(e=>`<li><time>${esc(e.time)}</time><span>${esc(e.title)}</span></li>`).join(''):'<li>予定はありません</li>';
+  base=d.items||[];plan=Array.isArray(d.plan)?d.plan:[];planOn=plan.length>0;allday=ev.filter(e=>e.time==='終日');
+  const k=d.date||'';if(k!==key){key=k;if(db&&key)watch(key)}
+  drawTodo();
+  if(d.note){$('note').hidden=false;$('note').textContent='💬 '+d.note}else $('note').hidden=true;
+  if(d.updated)$('upd').textContent='見本データを表示しています。';
+  count();
+}
+$('todo').addEventListener('change',e=>{if(e.target.dataset.i==null)return;count();syncPlan();saveChecks()});
+const timer=setTimeout(()=>{if($('wx').textContent==='読み込み中…')$('wx').textContent='データを読み込めませんでした'},10000);
+(async()=>{
+  db=await window.claude?.use?.('db');
+  if(!db){clearTimeout(timer);$('wx').textContent='データを読み込めませんでした';return}
+  db.doc('brief/today').onSnapshot(s=>{clearTimeout(timer);if(s.exists)render(s.data());else $('wx').textContent='まだ今日のデータがありません'},()=>{clearTimeout(timer);$('wx').textContent='データを読み込めませんでした'});
+})();
+}
+</script>
+</body>
+</html>
